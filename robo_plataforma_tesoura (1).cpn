@@ -1,0 +1,3012 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE workspaceElements PUBLIC "-//CPN//DTD CPNXML 1.0//EN" "http://cpntools.org/DTD/6/cpn.dtd">
+<workspaceElements>
+    <generator tool='CPN Tools' version='4.0.1' format='6'/>
+    <cpnet>
+        <globbox>
+            <block id='ID1500345'>
+                <id>
+                    Standard declarations
+                </id>
+                <color id='ID1500346'>
+                    <id>
+                        UNIT
+                    </id>
+                    <unit>
+                    </unit>
+                    <layout>
+                        colset UNIT = unit;
+                    </layout>
+                </color>
+                <color id='ID1500347'>
+                    <id>
+                        BOOL
+                    </id>
+                    <bool>
+                    </bool>
+                    <layout>
+                        colset BOOL = bool;
+                    </layout>
+                </color>
+                <color id='ID1500348'>
+                    <id>
+                        INT
+                    </id>
+                    <int>
+                    </int>
+                    <layout>
+                        colset INT = int;
+                    </layout>
+                </color>
+                <color id='ID1500349'>
+                    <id>
+                        STRING
+                    </id>
+                    <string>
+                    </string>
+                    <layout>
+                        colset STRING = string;
+                    </layout>
+                </color>
+            </block>
+            <block id='ID1500350'>
+                <id>
+                    Tipos
+                </id>
+                <color id='ID1500351'>
+                    <id>
+                        MODO_OP
+                    </id>
+                    <enum>
+                        <id>
+                            NORMAL
+                        </id>
+                        <id>
+                            EMERGENCIA
+                        </id>
+                        <id>
+                            MANUTENCAO_BAT
+                        </id>
+                    </enum>
+                    <layout>
+                        colset MODO_OP = with NORMAL | EMERGENCIA | MANUTENCAO_BAT;
+                    </layout>
+                </color>
+                <color id='ID1500352'>
+                    <id>
+                        COMANDO
+                    </id>
+                    <enum>
+                        <id>
+                            CMD_FRENTE
+                        </id>
+                        <id>
+                            CMD_RE
+                        </id>
+                        <id>
+                            CMD_ESQ
+                        </id>
+                        <id>
+                            CMD_DIR
+                        </id>
+                        <id>
+                            CMD_DIAG_FE
+                        </id>
+                        <id>
+                            CMD_DIAG_FD
+                        </id>
+                        <id>
+                            CMD_GIRAR_AH
+                        </id>
+                        <id>
+                            CMD_GIRAR_H
+                        </id>
+                        <id>
+                            CMD_PARAR_RODAS
+                        </id>
+                        <id>
+                            CMD_SUBIR
+                        </id>
+                        <id>
+                            CMD_DESCER
+                        </id>
+                        <id>
+                            CMD_PARAR_TESOURA
+                        </id>
+                        <id>
+                            CMD_CICLO_AUTO
+                        </id>
+                        <id>
+                            CMD_TROCA_BAT
+                        </id>
+                        <id>
+                            CMD_EMERG
+                        </id>
+                        <id>
+                            CMD_REARMAR
+                        </id>
+                    </enum>
+                    <layout>
+                        colset COMANDO = with CMD_FRENTE | CMD_RE | CMD_ESQ | CMD_DIR | CMD_DIAG_FE | CMD_DIAG_FD | CMD_GIRAR_AH | CMD_GIRAR_H | CMD_PARAR_RODAS | CMD_SUBIR | CMD_DESCER | CMD_PARAR_TESOURA | CMD_CICLO_AUTO | CMD_TROCA_BAT | CMD_EMERG | CMD_REARMAR;
+                    </layout>
+                </color>
+                <color id='ID1500353'>
+                    <id>
+                        VETOR_MECANUM
+                    </id>
+                    <record>
+                        <recordfield>
+                            <id>
+                                vx
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                vy
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                omega
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                    </record>
+                    <layout>
+                        colset VETOR_MECANUM = record vx:INT * vy:INT * omega:INT;
+                    </layout>
+                </color>
+                <color id='ID1500354'>
+                    <id>
+                        PWM_RODAS
+                    </id>
+                    <record>
+                        <recordfield>
+                            <id>
+                                fe
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                fd
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                te
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                td
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                    </record>
+                    <layout>
+                        colset PWM_RODAS = record fe:INT * fd:INT * te:INT * td:INT;
+                    </layout>
+                </color>
+                <color id='ID1500355'>
+                    <id>
+                        ESTADO_TESOURA
+                    </id>
+                    <record>
+                        <recordfield>
+                            <id>
+                                ang_atual
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                ang_alvo
+                            </id>
+                            <id>
+                                INT
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                ciclo_auto
+                            </id>
+                            <id>
+                                BOOL
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                pwm_ativo
+                            </id>
+                            <id>
+                                BOOL
+                            </id>
+                        </recordfield>
+                    </record>
+                    <layout>
+                        colset ESTADO_TESOURA = record ang_atual:INT * ang_alvo:INT * ciclo_auto:BOOL * pwm_ativo:BOOL;
+                    </layout>
+                </color>
+                <color id='ID1500356'>
+                    <id>
+                        ESTADO_ENERGIA
+                    </id>
+                    <record>
+                        <recordfield>
+                            <id>
+                                bateria_ok
+                            </id>
+                            <id>
+                                BOOL
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                boost_5v_ok
+                            </id>
+                            <id>
+                                BOOL
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                fim_curso_inf
+                            </id>
+                            <id>
+                                BOOL
+                            </id>
+                        </recordfield>
+                        <recordfield>
+                            <id>
+                                fim_curso_sup
+                            </id>
+                            <id>
+                                BOOL
+                            </id>
+                        </recordfield>
+                    </record>
+                    <layout>
+                        colset ESTADO_ENERGIA = record bateria_ok:BOOL * boost_5v_ok:BOOL * fim_curso_inf:BOOL * fim_curso_sup:BOOL;
+                    </layout>
+                </color>
+            </block>
+            <block id='ID1500357'>
+                <id>
+                    Variaveis
+                </id>
+                <var id='ID1500358'>
+                    <type>
+                        <id>
+                            m
+                        </id>
+                    </type>
+                    <id>
+                        m
+                    </id>
+                    <layout>
+                        var m : MODO_OP;
+                    </layout>
+                </var>
+                <var id='ID1500359'>
+                    <type>
+                        <id>
+                            c
+                        </id>
+                    </type>
+                    <id>
+                        c
+                    </id>
+                    <layout>
+                        var c : COMANDO;
+                    </layout>
+                </var>
+                <var id='ID1500360'>
+                    <type>
+                        <id>
+                            v
+                        </id>
+                    </type>
+                    <id>
+                        v
+                    </id>
+                    <layout>
+                        var v : VETOR_MECANUM;
+                    </layout>
+                </var>
+                <var id='ID1500361'>
+                    <type>
+                        <id>
+                            r
+                        </id>
+                    </type>
+                    <id>
+                        r
+                    </id>
+                    <layout>
+                        var r : PWM_RODAS;
+                    </layout>
+                </var>
+                <var id='ID1500362'>
+                    <type>
+                        <id>
+                            t
+                        </id>
+                    </type>
+                    <id>
+                        t
+                    </id>
+                    <layout>
+                        var t : ESTADO_TESOURA;
+                    </layout>
+                </var>
+                <var id='ID1500363'>
+                    <type>
+                        <id>
+                            e
+                        </id>
+                    </type>
+                    <id>
+                        e
+                    </id>
+                    <layout>
+                        var e : ESTADO_ENERGIA;
+                    </layout>
+                </var>
+                <var id='ID1500364'>
+                    <type>
+                        <id>
+                            s
+                        </id>
+                    </type>
+                    <id>
+                        s
+                    </id>
+                    <layout>
+                        var s : STRING;
+                    </layout>
+                </var>
+            </block>
+            <block id='ID1500365'>
+                <id>
+                    Constantes e funcoes
+                </id>
+                <ml id='ID1500366'>
+                    <layout>
+                        val PARADO = 90;
+                    </layout>
+                    val PARADO = 90;
+                </ml>
+                <ml id='ID1500367'>
+                    <layout>
+                        val VEL_RODA = 35;
+                    </layout>
+                    val VEL_RODA = 35;
+                </ml>
+                <ml id='ID1500368'>
+                    <layout>
+                        val ANG_MIN = 20;
+                    </layout>
+                    val ANG_MIN = 20;
+                </ml>
+                <ml id='ID1500369'>
+                    <layout>
+                        val ANG_MAX = 135;
+                    </layout>
+                    val ANG_MAX = 135;
+                </ml>
+                <ml id='ID1500370'>
+                    <layout>
+                        val ANG_TRAVA_LOC = 45;
+                    </layout>
+                    val ANG_TRAVA_LOC = 45;
+                </ml>
+                <ml id='ID1500371'>
+                    <layout>
+                        val PASSO_ANG = 15;
+                    </layout>
+                    val PASSO_ANG = 15;
+                </ml>
+                <ml id='ID1500372'>
+                    <layout>
+                        fun isCmdLocomocao(c: COMANDO): BOOL =
+  (c = CMD_FRENTE) orelse (c = CMD_RE) orelse (c = CMD_ESQ) orelse (c = CMD_DIR)
+  orelse (c = CMD_DIAG_FE) orelse (c = CMD_DIAG_FD) orelse (c = CMD_GIRAR_AH) orelse (c = CMD_GIRAR_H);
+                    </layout>
+                    fun isCmdLocomocao(c: COMANDO): BOOL =
+  (c = CMD_FRENTE) orelse (c = CMD_RE) orelse (c = CMD_ESQ) orelse (c = CMD_DIR)
+  orelse (c = CMD_DIAG_FE) orelse (c = CMD_DIAG_FD) orelse (c = CMD_GIRAR_AH) orelse (c = CMD_GIRAR_H);
+                </ml>
+                <ml id='ID1500373'>
+                    <layout>
+                        fun cmdParaVetor(c: COMANDO): VETOR_MECANUM =
+  case c of
+    CMD_FRENTE   =&gt; {vx=0,  vy=1,  omega=0}
+  | CMD_RE       =&gt; {vx=0,  vy=~1, omega=0}
+  | CMD_ESQ      =&gt; {vx=~1, vy=0,  omega=0}
+  | CMD_DIR      =&gt; {vx=1,  vy=0,  omega=0}
+  | CMD_DIAG_FE  =&gt; {vx=~1, vy=1,  omega=0}
+  | CMD_DIAG_FD  =&gt; {vx=1,  vy=1,  omega=0}
+  | CMD_GIRAR_AH =&gt; {vx=0,  vy=0,  omega=1}
+  | CMD_GIRAR_H  =&gt; {vx=0,  vy=0,  omega=~1}
+  | _            =&gt; {vx=0,  vy=0,  omega=0};
+                    </layout>
+                    fun cmdParaVetor(c: COMANDO): VETOR_MECANUM =
+  case c of
+    CMD_FRENTE   =&gt; {vx=0,  vy=1,  omega=0}
+  | CMD_RE       =&gt; {vx=0,  vy=~1, omega=0}
+  | CMD_ESQ      =&gt; {vx=~1, vy=0,  omega=0}
+  | CMD_DIR      =&gt; {vx=1,  vy=0,  omega=0}
+  | CMD_DIAG_FE  =&gt; {vx=~1, vy=1,  omega=0}
+  | CMD_DIAG_FD  =&gt; {vx=1,  vy=1,  omega=0}
+  | CMD_GIRAR_AH =&gt; {vx=0,  vy=0,  omega=1}
+  | CMD_GIRAR_H  =&gt; {vx=0,  vy=0,  omega=~1}
+  | _            =&gt; {vx=0,  vy=0,  omega=0};
+                </ml>
+                <ml id='ID1500374'>
+                    <layout>
+                        fun cinematicaMecanum(v: VETOR_MECANUM): PWM_RODAS =
+  let
+    val mFE = (#vy v) + (#vx v) + (#omega v)
+    val mFD = (#vy v) - (#vx v) - (#omega v)
+    val mTE = (#vy v) - (#vx v) + (#omega v)
+    val mTD = (#vy v) + (#vx v) - (#omega v)
+  in
+    {
+      fe = PARADO + (mFE * VEL_RODA),
+      te = PARADO + (mTE * VEL_RODA),
+      fd = PARADO - (mFD * VEL_RODA),
+      td = PARADO - (mTD * VEL_RODA)
+    }
+  end;
+                    </layout>
+                    fun cinematicaMecanum(v: VETOR_MECANUM): PWM_RODAS =
+  let
+    val mFE = (#vy v) + (#vx v) + (#omega v)
+    val mFD = (#vy v) - (#vx v) - (#omega v)
+    val mTE = (#vy v) - (#vx v) + (#omega v)
+    val mTD = (#vy v) + (#vx v) - (#omega v)
+  in
+    {
+      fe = PARADO + (mFE * VEL_RODA),
+      te = PARADO + (mTE * VEL_RODA),
+      fd = PARADO - (mFD * VEL_RODA),
+      td = PARADO - (mTD * VEL_RODA)
+    }
+  end;
+                </ml>
+                <ml id='ID1500375'>
+                    <layout>
+                        fun rodasParadas(): PWM_RODAS = {fe=90, fd=90, te=90, td=90};
+                    </layout>
+                    fun rodasParadas(): PWM_RODAS = {fe=90, fd=90, te=90, td=90};
+                </ml>
+                <ml id='ID1500376'>
+                    <layout>
+                        fun proximoPassoSubida(t: ESTADO_TESOURA): ESTADO_TESOURA =
+  let
+    val prox = Int.min(#ang_alvo t, (#ang_atual t) + PASSO_ANG)
+    val novoAlvo = if (#ciclo_auto t) andalso (prox &gt;= ANG_MAX) then ANG_MIN else (#ang_alvo t)
+  in
+    {ang_atual = prox, ang_alvo = novoAlvo, ciclo_auto = (#ciclo_auto t), pwm_ativo = true}
+  end;
+                    </layout>
+                    fun proximoPassoSubida(t: ESTADO_TESOURA): ESTADO_TESOURA =
+  let
+    val prox = Int.min(#ang_alvo t, (#ang_atual t) + PASSO_ANG)
+    val novoAlvo = if (#ciclo_auto t) andalso (prox &gt;= ANG_MAX) then ANG_MIN else (#ang_alvo t)
+  in
+    {ang_atual = prox, ang_alvo = novoAlvo, ciclo_auto = (#ciclo_auto t), pwm_ativo = true}
+  end;
+                </ml>
+                <ml id='ID1500377'>
+                    <layout>
+                        fun proximoPassoDescida(t: ESTADO_TESOURA): ESTADO_TESOURA =
+  let
+    val prox = Int.max(#ang_alvo t, (#ang_atual t) - PASSO_ANG)
+    val novoAlvo = if (#ciclo_auto t) andalso (prox &lt;= ANG_MIN) then ANG_MAX else (#ang_alvo t)
+  in
+    {ang_atual = prox, ang_alvo = novoAlvo, ciclo_auto = (#ciclo_auto t), pwm_ativo = true}
+  end;
+                    </layout>
+                    fun proximoPassoDescida(t: ESTADO_TESOURA): ESTADO_TESOURA =
+  let
+    val prox = Int.max(#ang_alvo t, (#ang_atual t) - PASSO_ANG)
+    val novoAlvo = if (#ciclo_auto t) andalso (prox &lt;= ANG_MIN) then ANG_MAX else (#ang_alvo t)
+  in
+    {ang_atual = prox, ang_alvo = novoAlvo, ciclo_auto = (#ciclo_auto t), pwm_ativo = true}
+  end;
+                </ml>
+            </block>
+        </globbox>
+        <page id='ID1500117'>
+            <pageattr name='Robo_Plataforma_Tesoura'/>
+            <place id='ID1500100'>
+                <posattr x='-1100.000000' y='420.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Fila_Comandos_WiFi
+                </text>
+                <ellipse w='230.000000' h='64.000000'/>
+                <token x='-10.000000' y='0.000000'>
+                    <text>
+                    </text>
+                </token>
+                <marking x='0.000000' y='0.000000' hidden='false'>
+                    <snap snap_id='0' anchor.horizontal='0' anchor.vertical='0'/>
+                    <text>
+                    </text>
+                </marking>
+                <type id='ID1500119'>
+                    <posattr x='-1100.000000' y='374.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        COMANDO
+                    </text>
+                </type>
+                <initmark id='ID1500120'>
+                    <posattr x='-975.000000' y='462.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        1`CMD_FRENTE ++ 1`CMD_PARAR_RODAS ++ 1`CMD_SUBIR ++ 1`CMD_DESCER ++ 1`CMD_TROCA_BAT ++ 1`CMD_REARMAR
+                    </text>
+                </initmark>
+            </place>
+            <place id='ID1500101'>
+                <posattr x='-350.000000' y='420.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Modo_ESP32
+                </text>
+                <ellipse w='230.000000' h='64.000000'/>
+                <token x='-10.000000' y='0.000000'>
+                    <text>
+                    </text>
+                </token>
+                <marking x='0.000000' y='0.000000' hidden='false'>
+                    <snap snap_id='0' anchor.horizontal='0' anchor.vertical='0'/>
+                    <text>
+                    </text>
+                </marking>
+                <type id='ID1500121'>
+                    <posattr x='-350.000000' y='374.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        MODO_OP
+                    </text>
+                </type>
+                <initmark id='ID1500122'>
+                    <posattr x='-225.000000' y='462.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        1`NORMAL
+                    </text>
+                </initmark>
+            </place>
+            <place id='ID1500102'>
+                <posattr x='400.000000' y='420.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Energia_18650_5V
+                </text>
+                <ellipse w='230.000000' h='64.000000'/>
+                <token x='-10.000000' y='0.000000'>
+                    <text>
+                    </text>
+                </token>
+                <marking x='0.000000' y='0.000000' hidden='false'>
+                    <snap snap_id='0' anchor.horizontal='0' anchor.vertical='0'/>
+                    <text>
+                    </text>
+                </marking>
+                <type id='ID1500123'>
+                    <posattr x='400.000000' y='374.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        ESTADO_ENERGIA
+                    </text>
+                </type>
+                <initmark id='ID1500124'>
+                    <posattr x='525.000000' y='462.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        1`{bateria_ok=true, boost_5v_ok=true, fim_curso_inf=true, fim_curso_sup=false}
+                    </text>
+                </initmark>
+            </place>
+            <place id='ID1500103'>
+                <posattr x='1150.000000' y='420.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Telemetria_Eventos
+                </text>
+                <ellipse w='230.000000' h='64.000000'/>
+                <token x='-10.000000' y='0.000000'>
+                    <text>
+                    </text>
+                </token>
+                <marking x='0.000000' y='0.000000' hidden='false'>
+                    <snap snap_id='0' anchor.horizontal='0' anchor.vertical='0'/>
+                    <text>
+                    </text>
+                </marking>
+                <type id='ID1500125'>
+                    <posattr x='1150.000000' y='374.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        STRING
+                    </text>
+                </type>
+                <initmark id='ID1500126'>
+                    <posattr x='1275.000000' y='462.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        1`&quot;BOOT_OK&quot;
+                    </text>
+                </initmark>
+            </place>
+            <place id='ID1500104'>
+                <posattr x='-700.000000' y='-420.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Vetor_Mecanum
+                </text>
+                <ellipse w='230.000000' h='64.000000'/>
+                <token x='-10.000000' y='0.000000'>
+                    <text>
+                    </text>
+                </token>
+                <marking x='0.000000' y='0.000000' hidden='false'>
+                    <snap snap_id='0' anchor.horizontal='0' anchor.vertical='0'/>
+                    <text>
+                    </text>
+                </marking>
+                <type id='ID1500127'>
+                    <posattr x='-700.000000' y='-466.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        VETOR_MECANUM
+                    </text>
+                </type>
+                <initmark id='ID1500128'>
+                    <posattr x='-575.000000' y='-378.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        1`{vx=0, vy=0, omega=0}
+                    </text>
+                </initmark>
+            </place>
+            <place id='ID1500105'>
+                <posattr x='0.000000' y='-420.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    PCA9685_Rodas_0_3
+                </text>
+                <ellipse w='230.000000' h='64.000000'/>
+                <token x='-10.000000' y='0.000000'>
+                    <text>
+                    </text>
+                </token>
+                <marking x='0.000000' y='0.000000' hidden='false'>
+                    <snap snap_id='0' anchor.horizontal='0' anchor.vertical='0'/>
+                    <text>
+                    </text>
+                </marking>
+                <type id='ID1500129'>
+                    <posattr x='0.000000' y='-466.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        PWM_RODAS
+                    </text>
+                </type>
+                <initmark id='ID1500130'>
+                    <posattr x='125.000000' y='-378.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        1`{fe=90, fd=90, te=90, td=90}
+                    </text>
+                </initmark>
+            </place>
+            <place id='ID1500106'>
+                <posattr x='700.000000' y='-420.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Tesoura_3Estagios_CH4
+                </text>
+                <ellipse w='230.000000' h='64.000000'/>
+                <token x='-10.000000' y='0.000000'>
+                    <text>
+                    </text>
+                </token>
+                <marking x='0.000000' y='0.000000' hidden='false'>
+                    <snap snap_id='0' anchor.horizontal='0' anchor.vertical='0'/>
+                    <text>
+                    </text>
+                </marking>
+                <type id='ID1500131'>
+                    <posattr x='700.000000' y='-466.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        ESTADO_TESOURA
+                    </text>
+                </type>
+                <initmark id='ID1500132'>
+                    <posattr x='825.000000' y='-378.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        1`{ang_atual=20, ang_alvo=20, ciclo_auto=false, pwm_ativo=true}
+                    </text>
+                </initmark>
+            </place>
+            <trans id='ID1500107' explicit='false'>
+                <posattr x='-1620.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Aceitar_Locomocao
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500133'>
+                    <posattr x='-1620.000000' y='113.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [m = NORMAL andalso
+   isCmdLocomocao(c) andalso
+   (#pwm_ativo t) andalso
+   (#ang_atual t = #ang_alvo t) andalso
+   (#ang_atual t &lt;= ANG_TRAVA_LOC) andalso
+   (#bateria_ok e) andalso
+   (#boost_5v_ok e)]
+                    </text>
+                </cond>
+                <time id='ID1500134'>
+                    <posattr x='-1510.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500135'>
+                    <posattr x='-1510.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500136'>
+                    <posattr x='-1730.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500108' explicit='false'>
+                <posattr x='-1260.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Bloquear_Loc_Elevada
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500137'>
+                    <posattr x='-1260.000000' y='-86.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [m = NORMAL andalso
+   isCmdLocomocao(c) andalso
+   ((#ang_atual t &gt; ANG_TRAVA_LOC) orelse
+   (#ang_atual t &lt;&gt; #ang_alvo t))]
+                    </text>
+                </cond>
+                <time id='ID1500138'>
+                    <posattr x='-1150.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500139'>
+                    <posattr x='-1150.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500140'>
+                    <posattr x='-1370.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500109' explicit='false'>
+                <posattr x='-900.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Aplicar_PWM_4_Rodas
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500141'>
+                    <posattr x='-900.000000' y='68.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [m = NORMAL andalso
+   (#pwm_ativo t)]
+                    </text>
+                </cond>
+                <time id='ID1500142'>
+                    <posattr x='-790.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500143'>
+                    <posattr x='-790.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500144'>
+                    <posattr x='-1010.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500110' explicit='false'>
+                <posattr x='-540.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Parar_Rodas
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500145'>
+                    <posattr x='-540.000000' y='-59.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [c = CMD_PARAR_RODAS]
+                    </text>
+                </cond>
+                <time id='ID1500146'>
+                    <posattr x='-430.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500147'>
+                    <posattr x='-430.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500148'>
+                    <posattr x='-650.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500111' explicit='false'>
+                <posattr x='-180.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Config_Alvo_Tesoura
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500149'>
+                    <posattr x='-180.000000' y='113.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [m = NORMAL andalso
+   (c = CMD_SUBIR orelse
+   c = CMD_DESCER orelse
+   c = CMD_PARAR_TESOURA orelse
+   c = CMD_CICLO_AUTO) andalso
+   (#bateria_ok e) andalso
+   (#boost_5v_ok e)]
+                    </text>
+                </cond>
+                <time id='ID1500150'>
+                    <posattr x='-70.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500151'>
+                    <posattr x='-70.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500152'>
+                    <posattr x='-290.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500112' explicit='false'>
+                <posattr x='180.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Passo_Subida_Tesoura
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500153'>
+                    <posattr x='180.000000' y='-86.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [m = NORMAL andalso
+   (#pwm_ativo t) andalso
+   (#ang_atual t &lt; #ang_alvo t) andalso
+   not (#fim_curso_sup e)]
+                    </text>
+                </cond>
+                <time id='ID1500154'>
+                    <posattr x='290.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500155'>
+                    <posattr x='290.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500156'>
+                    <posattr x='70.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500113' explicit='false'>
+                <posattr x='540.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Passo_Descida_Tesoura
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500157'>
+                    <posattr x='540.000000' y='86.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [m = NORMAL andalso
+   (#pwm_ativo t) andalso
+   (#ang_atual t &gt; #ang_alvo t) andalso
+   not (#fim_curso_inf e)]
+                    </text>
+                </cond>
+                <time id='ID1500158'>
+                    <posattr x='650.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500159'>
+                    <posattr x='650.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500160'>
+                    <posattr x='430.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500114' explicit='false'>
+                <posattr x='900.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Modo_Troca_Bateria
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500161'>
+                    <posattr x='900.000000' y='-68.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [m = NORMAL andalso
+   c = CMD_TROCA_BAT]
+                    </text>
+                </cond>
+                <time id='ID1500162'>
+                    <posattr x='1010.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500163'>
+                    <posattr x='1010.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500164'>
+                    <posattr x='790.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500115' explicit='false'>
+                <posattr x='1260.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Parada_Emergencia
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500165'>
+                    <posattr x='1260.000000' y='77.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [c = CMD_EMERG orelse
+   not (#bateria_ok e) orelse
+   not (#boost_5v_ok e)]
+                    </text>
+                </cond>
+                <time id='ID1500166'>
+                    <posattr x='1370.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500167'>
+                    <posattr x='1370.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500168'>
+                    <posattr x='1150.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <trans id='ID1500116' explicit='false'>
+                <posattr x='1620.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <text>
+                    Rearmar_Sistema
+                </text>
+                <box w='190.000000' h='44.000000'/>
+                <binding x='7.200000' y='-3.000000'/>
+                <cond id='ID1500169'>
+                    <posattr x='1620.000000' y='-95.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        [(m = EMERGENCIA orelse
+   m = MANUTENCAO_BAT) andalso
+   c = CMD_REARMAR andalso
+   (#bateria_ok e) andalso
+   (#boost_5v_ok e)]
+                    </text>
+                </cond>
+                <time id='ID1500170'>
+                    <posattr x='1730.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </time>
+                <code id='ID1500171'>
+                    <posattr x='1730.000000' y='-40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </code>
+                <priority id='ID1500172'>
+                    <posattr x='1510.000000' y='40.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                    </text>
+                </priority>
+            </trans>
+            <arc id='ID1500173' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500100'/>
+                <annot id='ID1500174'>
+                    <posattr x='-1268.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        c
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500175' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500176'>
+                    <posattr x='-743.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500177' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500178'>
+                    <posattr x='-8.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500179' orientation='PtoT' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500180'>
+                    <posattr x='-218.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500181' orientation='PtoT' order='5'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500182'>
+                    <posattr x='-988.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        v
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500183' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500184'>
+                    <posattr x='-1227.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500185' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500186'>
+                    <posattr x='-912.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500187' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500188'>
+                    <posattr x='-1002.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500189' orientation='TtoP' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500107'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500190'>
+                    <posattr x='-1332.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        cmdParaVetor(c)
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500191' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500100'/>
+                <annot id='ID1500192'>
+                    <posattr x='-1160.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        c
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500193' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500194'>
+                    <posattr x='-635.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500195' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500196'>
+                    <posattr x='100.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500197' orientation='PtoT' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500198'>
+                    <posattr x='-880.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        v
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500199' orientation='PtoT' order='5'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500103'/>
+                <annot id='ID1500200'>
+                    <posattr x='415.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        s
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500201' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500202'>
+                    <posattr x='-975.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500203' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500204'>
+                    <posattr x='-660.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500205' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500206'>
+                    <posattr x='-1080.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {vx=0, vy=0, omega=0}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500207' orientation='TtoP' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500108'/>
+                <placeend idref='ID1500103'/>
+                <annot id='ID1500208'>
+                    <posattr x='-525.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        &quot;TRAVA_SEGURANCA_LOCOMOCAO&quot;
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500209' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500109'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500210'>
+                    <posattr x='-772.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        v
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500211' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500109'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500212'>
+                    <posattr x='-527.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500213' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500109'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500214'>
+                    <posattr x='208.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500215' orientation='PtoT' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500109'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500216'>
+                    <posattr x='-282.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        r
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500217' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500109'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500218'>
+                    <posattr x='-828.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        v
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500219' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500109'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500220'>
+                    <posattr x='-723.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500221' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500109'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500222'>
+                    <posattr x='-408.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500223' orientation='TtoP' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500109'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500224'>
+                    <posattr x='-618.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        cinematicaMecanum(v)
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500225' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500110'/>
+                <placeend idref='ID1500100'/>
+                <annot id='ID1500226'>
+                    <posattr x='-944.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        c
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500227' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500110'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500228'>
+                    <posattr x='-664.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        v
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500229' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500110'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500230'>
+                    <posattr x='-174.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        r
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500231' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500110'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500232'>
+                    <posattr x='-576.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {vx=0, vy=0, omega=0}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500233' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500110'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500234'>
+                    <posattr x='-366.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        rodasParadas()
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500235' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500100'/>
+                <annot id='ID1500236'>
+                    <posattr x='-836.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        c
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500237' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500238'>
+                    <posattr x='-311.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500239' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500240'>
+                    <posattr x='214.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500241' orientation='PtoT' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500242'>
+                    <posattr x='-556.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        v
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500243' orientation='PtoT' order='5'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500244'>
+                    <posattr x='-66.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        r
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500245' orientation='PtoT' order='6'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500246'>
+                    <posattr x='424.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500247' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500248'>
+                    <posattr x='-219.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500249' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500250'>
+                    <posattr x='6.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500251' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500252'>
+                    <posattr x='-324.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {vx=0, vy=0, omega=0}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500253' orientation='TtoP' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500254'>
+                    <posattr x='-114.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        rodasParadas()
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500255' orientation='TtoP' order='5'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500111'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500256'>
+                    <posattr x='96.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        if c = CMD_SUBIR then {ang_atual= #ang_atual t, ang_alvo=ANG_MAX, ciclo_auto=false, pwm_ativo=true}
+else if c = CMD_DESCER then {ang_atual= #ang_atual t, ang_alvo=ANG_MIN, ciclo_auto=false, pwm_ativo=true}
+else if c = CMD_CICLO_AUTO then {ang_atual= #ang_atual t, ang_alvo=ANG_MAX, ciclo_auto=true, pwm_ativo=true}
+else {ang_atual= #ang_atual t, ang_alvo= #ang_atual t, ciclo_auto=false, pwm_ativo=true}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500257' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500112'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500258'>
+                    <posattr x='-203.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500259' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500112'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500260'>
+                    <posattr x='532.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500261' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500112'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500262'>
+                    <posattr x='322.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500263' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500112'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500264'>
+                    <posattr x='33.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500265' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500112'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500266'>
+                    <posattr x='348.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        proximoPassoSubida(t)
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500267' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500112'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500268'>
+                    <posattr x='258.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {bateria_ok= #bateria_ok e, boost_5v_ok= #boost_5v_ok e, fim_curso_inf=false, fim_curso_sup=((#ang_atual t + PASSO_ANG) &gt;= ANG_MAX)}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500269' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500113'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500270'>
+                    <posattr x='-95.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500271' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500113'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500272'>
+                    <posattr x='640.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500273' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500113'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500274'>
+                    <posattr x='430.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500275' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500113'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500276'>
+                    <posattr x='285.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500277' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500113'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500278'>
+                    <posattr x='600.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        proximoPassoDescida(t)
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500279' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500113'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500280'>
+                    <posattr x='510.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {bateria_ok= #bateria_ok e, boost_5v_ok= #boost_5v_ok e, fim_curso_inf=((#ang_atual t - PASSO_ANG) &lt;= ANG_MIN), fim_curso_sup=false}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500281' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500100'/>
+                <annot id='ID1500282'>
+                    <posattr x='-512.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        c
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500283' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500284'>
+                    <posattr x='13.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500285' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500286'>
+                    <posattr x='-232.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        v
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500287' orientation='PtoT' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500288'>
+                    <posattr x='258.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        r
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500289' orientation='PtoT' order='5'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500290'>
+                    <posattr x='748.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500291' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500292'>
+                    <posattr x='537.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        MANUTENCAO_BAT
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500293' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500294'>
+                    <posattr x='432.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {vx=0, vy=0, omega=0}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500295' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500296'>
+                    <posattr x='642.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        rodasParadas()
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500297' orientation='TtoP' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500114'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500298'>
+                    <posattr x='852.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {ang_atual=ANG_MIN, ang_alvo=ANG_MIN, ciclo_auto=false, pwm_ativo=false}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500299' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500100'/>
+                <annot id='ID1500300'>
+                    <posattr x='-404.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        c
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500301' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500302'>
+                    <posattr x='121.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500303' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500304'>
+                    <posattr x='646.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500305' orientation='PtoT' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500306'>
+                    <posattr x='-124.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        v
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500307' orientation='PtoT' order='5'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500308'>
+                    <posattr x='366.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        r
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500309' orientation='PtoT' order='6'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500310'>
+                    <posattr x='856.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500311' orientation='PtoT' order='7'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500103'/>
+                <annot id='ID1500312'>
+                    <posattr x='1171.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        s
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500313' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500314'>
+                    <posattr x='789.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        EMERGENCIA
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500315' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500316'>
+                    <posattr x='1014.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500317' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500104'/>
+                <annot id='ID1500318'>
+                    <posattr x='684.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {vx=0, vy=0, omega=0}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500319' orientation='TtoP' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500105'/>
+                <annot id='ID1500320'>
+                    <posattr x='894.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        rodasParadas()
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500321' orientation='TtoP' order='5'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500322'>
+                    <posattr x='1104.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {ang_atual= #ang_atual t, ang_alvo= #ang_atual t, ciclo_auto=false, pwm_ativo= #pwm_ativo t}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500323' orientation='TtoP' order='6'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500115'/>
+                <placeend idref='ID1500103'/>
+                <annot id='ID1500324'>
+                    <posattr x='1239.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        &quot;E_STOP_ATIVADO&quot;
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500325' orientation='PtoT' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500100'/>
+                <annot id='ID1500326'>
+                    <posattr x='-296.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        c
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500327' orientation='PtoT' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500328'>
+                    <posattr x='229.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        m
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500329' orientation='PtoT' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500330'>
+                    <posattr x='754.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500331' orientation='PtoT' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500332'>
+                    <posattr x='964.000000' y='-294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        t
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500333' orientation='PtoT' order='5'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500103'/>
+                <annot id='ID1500334'>
+                    <posattr x='1279.000000' y='294.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        s
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500335' orientation='TtoP' order='1'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500101'/>
+                <annot id='ID1500336'>
+                    <posattr x='1041.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        NORMAL
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500337' orientation='TtoP' order='2'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500102'/>
+                <annot id='ID1500338'>
+                    <posattr x='1266.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        e
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500339' orientation='TtoP' order='3'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500106'/>
+                <annot id='ID1500340'>
+                    <posattr x='1356.000000' y='-126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        {ang_atual= #ang_atual t, ang_alvo= #ang_atual t, ciclo_auto=false, pwm_ativo=true}
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+            <arc id='ID1500341' orientation='TtoP' order='4'>
+                <posattr x='0.000000' y='0.000000'/>
+                <fillattr colour='White' pattern='' filled='false'/>
+                <lineattr colour='Black' thick='1' type='Solid'/>
+                <textattr colour='Black' bold='false'/>
+                <arrowattr headsize='1.200000' currentcyckle='2'/>
+                <transend idref='ID1500116'/>
+                <placeend idref='ID1500103'/>
+                <annot id='ID1500342'>
+                    <posattr x='1491.000000' y='126.000000'/>
+                    <fillattr colour='White' pattern='Solid' filled='false'/>
+                    <lineattr colour='Black' thick='0' type='Solid'/>
+                    <textattr colour='Black' bold='false'/>
+                    <text tool='CPN Tools' version='4.0.1'>
+                        &quot;SISTEMA_REARMADO_OK&quot;
+                    </text>
+                </annot>
+                <text>
+                </text>
+            </arc>
+        </page>
+        <instances>
+            <instance id='ID1500117itop' page='ID1500117'/>
+        </instances>
+        <options>
+            <option name='realtimestamp'>
+                <value>
+                    <boolean>
+                        false
+                    </boolean>
+                </value>
+            </option>
+            <option name='fair_be'>
+                <value>
+                    <boolean>
+                        false
+                    </boolean>
+                </value>
+            </option>
+            <option name='global_fairness'>
+                <value>
+                    <boolean>
+                        false
+                    </boolean>
+                </value>
+            </option>
+            <option name='outputdirectory'>
+                <value>
+                    <text>
+                        &lt;same as model&gt;
+                    </text>
+                </value>
+            </option>
+        </options>
+        <binders/>
+        <monitorblock name='Monitors'/>
+    </cpnet>
+</workspaceElements>
